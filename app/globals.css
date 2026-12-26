@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f7f2, #101b17);
+  --surface: light-dark(white, #1a2a23);
+  --ink: light-dark(#173c31, #edf7ec);
+  --muted: light-dark(#465d53, #bfcec6);
+  --accent: light-dark(#32674e, #abdcbc);
+  --line: light-dark(#d7e2da, #40574a);
+}
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif }
+.shell { width: min(90%, 70rem); margin: auto }
+header, label, strong { display: flex; align-items: center; gap: .6rem }
+header { justify-content: space-between; padding: 1.5rem 0; flex-wrap: wrap }
+strong { font-size: 1.4rem; letter-spacing: -.05em }
+strong span { color: var(--accent); font-size: 2rem }
+label { font-size: .875rem }
+select { padding: .65rem; border: 1px solid var(--muted); background: var(--surface); color: inherit; font: inherit; border-radius: .8rem }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+.card {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  overflow: hidden;
+  margin: 6vh 0 2rem;
+}
+.card div { padding: clamp(1.5rem, 5vw, 5rem) }
+small { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .14em }
+h1 { font-size: clamp(2rem, 5vw, 4.4rem); line-height: 1.07; letter-spacing: -.055em; margin: .4em 0 }
+p { max-width: 36ch; color: var(--muted); font-size: 1.125rem; margin: 0 }
+svg { width: 100%; display: block }
+@media (max-width: 48rem) {
+  .card { grid-template-columns: 1fr; margin-top: 1rem }
+  svg { margin-block: -8% -20%; position: relative; clip-path: inset(8% 0 0) }
+}
