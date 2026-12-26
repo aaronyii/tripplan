@@ -1,30 +1,49 @@
-import { ThemePicker } from "./theme-picker";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { config } from "../lib/config";
+import { client } from "../lib/server";
+import { authenticate, google } from "./actions";
+import { Submit } from "./submit";
 
-export default function Home() {
+const messages = new Map([
+  ["sent", "Check your inbox. Open the confirmation link in this browser to finish signing up."],
+  ["signup", "Could not register. Check your details or try signing in."],
+  ["failed", "Sign-in failed. Check your details and confirm your email first."],
+  ["signin", "Please sign in to see your trips."],
+  ["callback", "That link could not be verified. Try signing in again in the original browser."],
+  ["setup", "Sign-in is unavailable until this workspace is configured."],
+]);
+
+export default async function Home({ searchParams }: { searchParams: Promise<{ register?: string; notice?: string }> }) {
+  const env = config();
+  if (env && (await (await client()).auth.getUser()).data.user?.email_confirmed_at) redirect("/dashboard");
+  const params = await searchParams;
+  const register = params.register === "1";
+  const message = messages.get(params.notice ?? "");
   return (
-    <div className="shell">
-      <header>
-        <strong><span aria-hidden="true">✳</span> TripPlan</strong>
-        <ThemePicker />
-      </header>
-      <main className="card">
-        <div>
-          <small>Coming soon</small>
-          <h1>One trip.<br />One shared plan.</h1>
-          <p>Gather your friends’ favorite places and build a day-by-day itinerary together.</p>
-        </div>
-        <svg viewBox="0 0 400 440" aria-hidden="true">
-          <rect width="400" height="440" fill="#dbe8dc"/>
-          <circle cx="275" cy="115" r="52" fill="#ffcd89"/>
-          <path fill="#96b7a0" d="M0 215 125 75 310 285H0Z"/>
-          <path fill="#faf9ef" d="m80 125 45-50 52 59-32-12-16 14-21-18Z"/>
-          <path fill="#59866f" d="M0 264Q95 276 245 186T400 160V440H0Z"/>
-          <path fill="#245746" d="M0 188Q125 228 204 286T400 303V440H0Z"/>
-          <path fill="#f9edcf" d="M325 225C90 268 442 300 188 349Q65 373 54 440H175C138 378 395 364 318 307S243 248 325 225"/>
-          <path fill="#aa492b" d="M325 225q-28-33-28-49a28 28 0 1 1 56 0q0 16-28 49"/>
-          <circle cx="325" cy="176" r="10" fill="#fff9ed"/>
-        </svg>
-      </main>
-    </div>
+    <main className="card welcome">
+      <section className="intro">
+        <h1>One trip.<br />One shared plan.</h1>
+        <p>Gather your friends’ favorite places and build a day-by-day itinerary together.</p>
+      </section>
+      <section className="panel">
+        <h2>{register ? "Create your account" : "Sign in to TripPlan"}</h2>
+        {!env ? <p role="status">Preview mode. Connect Supabase to enable sign-in and registration.</p> :
+          message && <p role="status">{message}</p>}
+        {env?.google && <form action={google}><Submit secondary>Continue with Google</Submit></form>}
+        <form action={authenticate} className="stack">
+          <fieldset disabled={!env} className="stack">
+            <input type="hidden" name="mode" value={register ? "register" : "login"} />
+            {register && <label>Display name<input name="name" autoComplete="nickname" maxLength={60} required /></label>}
+            <label>Email<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>
+            <label>Password<input type="password" name="password" autoComplete={register ? "new-password" : "current-password"}
+              minLength={register ? 8 : 1} maxLength={256} required /></label>
+            {register && <span>Use at least 8 characters. We’ll email a confirmation link.</span>}
+            <Submit>{register ? "Create account" : "Sign in"}</Submit>
+          </fieldset>
+        </form>
+        <Link href={register ? "/" : "/?register=1"}>{register ? "Back to sign in" : "Create an account"}</Link>
+      </section>
+    </main>
   );
 }

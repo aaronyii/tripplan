@@ -18,22 +18,53 @@ strong span { color: var(--accent); font-size: 2rem }
 label { font-size: .875rem }
 select { padding: .65rem; border: 1px solid var(--muted); background: var(--surface); color: inherit; font: inherit; border-radius: .8rem }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
-.card {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  align-items: center;
+* { box-sizing: border-box; min-width: 0 }
+main { padding-bottom: 3rem; overflow-wrap: anywhere }
+.card, article, .empty, .fields {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 1.6rem;
+  border-radius: 1.4rem;
   overflow: hidden;
-  margin: 6vh 0 2rem;
 }
-.card div { padding: clamp(1.5rem, 5vw, 5rem) }
-small { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .14em }
-h1 { font-size: clamp(2rem, 5vw, 4.4rem); line-height: 1.07; letter-spacing: -.055em; margin: .4em 0 }
-p { max-width: 36ch; color: var(--muted); font-size: 1.125rem; margin: 0 }
-svg { width: 100%; display: block }
+.welcome { display: grid; grid-template-columns: 1fr 1fr; margin: 4vh auto; padding: 0; max-width: 64rem }
+.intro, .panel { padding: clamp(1.4rem, 4vw, 4rem) }
+.intro {
+  background: linear-gradient(var(--surface) 5%, var(--surface) 32%, transparent 66%),
+    url(/cover.svg) center 80% / cover;
+  padding-bottom: 16rem;
+}
+.intro p { color: var(--ink); max-width: 32ch }
+.panel { display: grid; align-content: center; gap: 1.4rem }
+h1 { font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1.08; letter-spacing: -.05em; margin: .55em 0 }
+h2 { line-height: 1.2; margin: .3rem 0; letter-spacing: -.035em }
+p { color: var(--muted); margin: .4rem 0 }
+small { color: var(--accent); text-transform: uppercase; font-weight: 700; letter-spacing: .1em }
+.stack, .fields { display: grid; gap: 1rem; margin: 0 }
+fieldset { padding: 0; border: none }
+form label { display: grid; gap: .3rem; font-weight: 600 }
+form span { font-size: .9rem; color: var(--muted) }
+input, button, summary { padding: .75rem 1rem; border-radius: .8rem; font: inherit; width: 100% }
+input, .secondary { color: var(--ink); background: var(--surface); border: 1px solid var(--muted) }
+button, summary { background: var(--accent); color: var(--surface); font-weight: 650; border: none; cursor: pointer }
+button:hover:enabled, summary:hover { filter: brightness(.92) }
+button:disabled { opacity: .65; cursor: default }
+summary { width: fit-content }
+details .stack { margin-top: 1rem }
+.row, nav { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; flex-wrap: wrap }
+.row summary { background: transparent; color: var(--ink); padding-left: 0 }
+.fields { grid-template-columns: repeat(auto-fit, minmax(min(12rem,100%),1fr)); align-items: end; margin-top: 1rem; padding: 1rem }
+a { color: var(--accent); font-weight: 600; text-underline-offset: .25rem }
+nav { justify-content: flex-start; margin: 1rem 0; border-bottom: 1px solid var(--line) }
+nav a { padding: .8rem 1.2rem; text-decoration: none }
+[aria-current] { border-bottom: 3px solid }
+[role=status], [role=alert] { padding: .8rem; background: var(--paper); border-left: 3px solid var(--accent); margin-bottom: 1rem }
+.grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill,minmax(min(100%,19rem),1fr)) }
+article section, .empty { padding: 1.5rem }
+.empty { text-align: center; padding-block: 4rem }
+.cover { height: 10rem; background: url(/cover.svg) center 44% / cover }
 @media (max-width: 48rem) {
-  .card { grid-template-columns: 1fr; margin-top: 1rem }
-  svg { margin-block: -8% -20%; position: relative; clip-path: inset(8% 0 0) }
+  .welcome { grid-template-columns: 1fr; margin-top: 0 }
+  .intro { padding-bottom: 0; background: var(--surface) }
+  .intro h1 { margin-top: 0 }
+  .panel { gap: 1rem }
 }
