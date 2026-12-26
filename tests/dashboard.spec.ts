@@ -1,4 +1,4 @@
-﻿import { test, expect } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 
 test("private pages require a session", async ({ page }) => {
   await page.goto("/dashboard");
@@ -42,18 +42,19 @@ if (process.env.ISOLATED_AUTH === "true" && process.env.NEXT_PUBLIC_SUPABASE_URL
     if (location.origin !== baseURL || !location.searchParams.has("code")) throw new Error("Confirmation failed");
     await page.goto(location.href);
     await expect(page.getByText("Where to next?")).toBeVisible();
-    await page.getByText("Profile Â· Scout").click();
+    await expect(page.getByText("Profile · Scout")).toBeVisible();
+    await page.getByText("Profile · Scout").click();
     await page.getByLabel("Display name").fill("River");
     await page.getByRole("button", { name: "Save name" }).click();
-    await expect(page.getByText("Profile Â· River")).toBeVisible();
-    await page.getByText("Create trip", { exact: false }).first().click();
+    await expect(page.getByText("Profile · River")).toBeVisible();
+    await page.locator("summary").filter({ hasText: "Create trip" }).click();
     await page.getByLabel("Trip name").fill("Winter break");
     await page.getByLabel("Primary destination").fill("Kyoto");
     await page.getByLabel("Start date").fill("2001-01-01");
     await page.getByLabel("End date").fill("2001-01-03");
     await page.getByRole("button", { name: "Save trip" }).click();
     await expect(page.getByRole("article")).toContainText("Winter break");
-    await expect(page.getByRole("article")).toContainText("host Â· active");
+    await expect(page.getByRole("article")).toContainText("host · active");
     await expect(page.getByRole("link", { name: "Past" })).toHaveAttribute("aria-current", "page");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
     await page.getByRole("button", { name: "Sign out" }).click();
@@ -62,6 +63,14 @@ if (process.env.ISOLATED_AUTH === "true" && process.env.NEXT_PUBLIC_SUPABASE_URL
     await expect(page.getByText("Where to next?")).toBeVisible();
     await page.getByRole("link", { name: "Past" }).click();
     await expect(page.getByText("Kyoto")).toBeVisible();
+    await page.locator("summary").filter({ hasText: "Create trip" }).click();
+    await page.getByLabel("Trip name").fill("New journey");
+    await page.getByLabel("Primary destination").fill("Seoul");
+    await page.getByLabel("Start date").fill("2099-04-06");
+    await page.getByLabel("End date").fill("2099-04-06");
+    await page.getByRole("button", { name: "Save trip" }).click();
+    await expect(page.getByRole("article")).toContainText("Seoul");
+    await expect(page.getByRole("link", { name: "Active" })).toHaveAttribute("aria-current", "page");
   });
 
   test("Google starts a PKCE flow without contacting Google", async ({ page, baseURL }) => {

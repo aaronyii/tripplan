@@ -1,6 +1,6 @@
 # TripPlan
 
-Milestone 1 provides a responsive English preview, theme selector, automated checks and local database configuration. No authentication, trip data or provider calls are active. Read AGENTS.md before contributing. No general reuse license has been granted.
+Milestone 2 adds confirmed accounts, private profiles and a trip dashboard. See [authentication and test setup](docs/AUTH_SETUP.md). Read AGENTS.md before contributing. No general reuse license has been granted.
 
 ## Local setup
 
@@ -12,7 +12,7 @@ npx playwright install chromium --only-shell
 npm run dev
 ```
 
-Open http://localhost:3000 in a modern browser supporting CSS light-dark(). No environment variables are required. The system theme is the default. Light and dark overrides last until reload. The layout stacks at 48rem. Fonts and illustration are local.
+Open http://localhost:3000 in a modern browser supporting CSS light-dark(). Without configuration, the sign-in screen runs in preview mode with submission disabled. The system theme is the default. Light and dark overrides last until reload. The layout stacks at 48rem. Fonts and illustration are local.
 
 ## Verification
 
@@ -22,6 +22,6 @@ Playwright checks the production page at 320, 768 and 1440 pixels, keyboard focu
 
 ## Optional local Supabase
 
-The web preview requires neither Docker nor the Supabase CLI. The public GitHub Actions workflow uses a disposable Linux runner to start Supabase and verify PostgreSQL readiness without cloud credentials. For local backend work use a permitted Docker-compatible runtime and the pinned CLI. Run `npx supabase start` on an isolated development machine and `npx supabase stop` when done. Windows Application Control blocked the unsigned CLI on the original development computer. Keep Windows protections enabled. Use the CI check or an approved development environment until a trusted CLI build is available. See [migration plan](docs/MIGRATION_PLAN.md). No migrations have been applied.
+The web preview requires neither Docker nor the Supabase CLI. The public GitHub Actions workflow uses a disposable Linux runner to start Supabase and verify PostgreSQL readiness without cloud credentials. For local backend work use a permitted Docker-compatible runtime and the pinned CLI. Run `npx supabase start` on an isolated development machine and `npx supabase stop` when done. Windows Application Control blocked the unsigned CLI on the original development computer. Keep Windows protections enabled. Use the CI check or an approved development environment until a trusted CLI build is available. See [migration plan](docs/MIGRATION_PLAN.md). Only use the dashboard migration on a disposable stack.
 
-Keep .env.example blank. Future local values belong in ignored .env.local. Only the Supabase URL and publishable key are intended for client use in the planned backend setup. Never expose privileged keys. Leave all integrations disabled. Do not link a remote project, activate billing or deploy without approval and verification of free limits.
+Leave credentials out of .env.example. Future local values belong in ignored .env.local. Only the Supabase URL and publishable key are intended for client use in the planned backend setup. Never expose privileged keys. Leave all integrations disabled. Do not link a remote project, activate billing or deploy without approval and verification of free limits.
